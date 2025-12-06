@@ -1,0 +1,437 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Happy Birthday, My Love 🎂💖</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&display=swap" rel="stylesheet">
+
+<style>
+*{
+  margin:0;
+  padding:0;
+  box-sizing:border-box;
+}
+
+body{
+  font-family:"Poppins",sans-serif;
+  background:linear-gradient(135deg,#fff0f7,#e7ecff,#ffe5ff);
+  min-height:100vh;
+  overflow-x:hidden;
+  padding:20px;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+}
+
+/* Initially hide main content */
+#mainContent { display:none; }
+
+/* PASSWORD SCREEN */
+#passwordScreen{
+  background:#ffffffdd;
+  backdrop-filter:blur(18px);
+  padding:40px 30px;
+  border-radius:24px;
+  text-align:center;
+  max-width:350px;
+  width:100%;
+  box-shadow:0 20px 45px rgba(0,0,0,0.1);
+  animation:fadeIn 1.2s ease;
+}
+.pass-title{
+  font-size:1.3rem;
+  font-weight:600;
+  margin-bottom:10px;
+  background:linear-gradient(90deg,#ff6ba1,#ffb878);
+  -webkit-background-clip:text;
+  color:transparent;
+}
+.pass-sub{
+  font-size:0.9rem;
+  color:#555;
+  margin-bottom:18px;
+}
+.pass-input{
+  width:100%;
+  padding:10px 14px;
+  border-radius:8px;
+  border:1px solid #ffb1c9;
+  margin-bottom:14px;
+  outline:none;
+  font-size:0.95rem;
+}
+.pass-btn{
+  width:100%;
+  padding:10px;
+  border-radius:12px;
+  border:none;
+  cursor:pointer;
+  font-weight:600;
+  background:linear-gradient(120deg,#ff74a4,#ffb454);
+  color:white;
+  font-size:0.95rem;
+  box-shadow:0 10px 25px rgba(255,122,162,0.4);
+  transition:0.2s;
+}
+.pass-btn:hover{
+  transform:translateY(-2px);
+}
+
+#wrongPass{
+  color:#ff4a7c;
+  margin-top:10px;
+  display:none;
+}
+
+/* FALLBACK MUSIC BUTTON */
+#playButton{
+  position:fixed;
+  bottom:18px;
+  right:18px;
+  padding:10px 16px;
+  background:#ff709c;
+  color:white;
+  font-weight:600;
+  border:none;
+  border-radius:12px;
+  cursor:pointer;
+  box-shadow:0 8px 18px rgba(255,100,150,0.4);
+  display:none;
+  z-index:999;
+}
+
+/* Floating roses */
+.rose{
+  position:fixed;
+  top:-10px;
+  font-size:26px;
+  opacity:0.9;
+  animation:fall 7s linear infinite;
+}
+@keyframes fall{
+  0%{transform:translateY(0) rotate(0deg);}
+  100%{transform:translateY(120vh) rotate(360deg); opacity:0;}
+}
+
+/* Sparkles */
+.sparkle{
+  position:fixed;
+  width:8px;
+  height:8px;
+  background:#ffd6f0;
+  border-radius:50%;
+  animation:spark 3s infinite ease-in-out;
+}
+@keyframes spark{
+  0%{opacity:0;}
+  50%{opacity:1; transform:scale(1.5);}
+  100%{opacity:0;}
+}
+
+/* Card */
+.card{
+  max-width:860px;
+  width:100%;
+  background:#ffffffcc;
+  backdrop-filter:blur(18px);
+  border-radius:26px;
+  padding:32px 26px;
+  border:1px solid rgba(255,182,193,0.7);
+  box-shadow:0 20px 45px rgba(0,0,0,0.1);
+  animation:cardIn 1.4s ease forwards;
+  opacity:0;
+}
+@keyframes cardIn{
+  from{transform:translateY(40px); opacity:0;}
+  to{transform:translateY(0); opacity:1;}
+}
+
+.tagline{
+  text-transform:uppercase;
+  letter-spacing:0.15em;
+  color:#ff6fa7;
+  font-size:0.85rem;
+  animation:fadeIn 1.4s ease;
+}
+.title{
+  font-size:2rem;
+  font-weight:700;
+  margin-top:8px;
+  display:flex; flex-wrap:wrap; gap:8px;
+  animation:fadeIn 1.6s ease;
+}
+.title .name{
+  background:linear-gradient(90deg,#ff66a8,#ffb86c,#ff6b9c);
+  -webkit-background-clip:text;
+  color:transparent;
+}
+.subtitle{
+  color:#565570;
+  margin-top:4px;
+  animation:fadeIn 1.9s ease;
+}
+
+/* Content */
+.grid{
+  display:grid;
+  grid-template-columns:1fr 1fr;
+  gap:26px;
+}
+@media(max-width:720px){
+  .grid{grid-template-columns:1fr;}
+}
+
+.section-title{
+  text-transform:uppercase;
+  letter-spacing:0.15em;
+  font-size:0.9rem;
+  color:#8c8bb3;
+  margin-bottom:10px;
+}
+
+.love-list{list-style:none; display:grid; gap:12px;}
+.love-item{
+  background:#fff3fa;
+  border-radius:14px;
+  border:1px solid rgba(255,160,180,0.3);
+  padding:12px 14px;
+  display:flex; gap:10px;
+}
+.love-number{
+  width:26px; height:26px; border-radius:50%;
+  background:white; border:1px solid #ff8fb4;
+  color:#ff4b8b; display:flex; justify-content:center; align-items:center;
+  font-size:0.75rem; font-weight:600;
+}
+
+.highlight-box{
+  background:linear-gradient(130deg,#fff3fa,#f3f0ff);
+  border:1px solid rgba(255,160,180,0.4);
+  padding:16px 18px;
+  border-radius:16px;
+  font-size:0.92rem;
+  line-height:1.5;
+  color:#463c69;
+}
+
+.promise-list{list-style:none; margin:16px 0;}
+.promise-list li{
+  margin-bottom:6px;
+  font-size:0.88rem;
+  color:#4d4669;
+  padding-left:16px;
+  position:relative;
+}
+.promise-list li::before{
+  content:"✧"; position:absolute; left:0; color:#ff6fa7;
+}
+
+/* Surprise Button */
+.surprise-btn{
+  margin-top:16px;
+  padding:12px 20px;
+  background:linear-gradient(130deg,#ff7aa2,#ffb347);
+  border:none; border-radius:999px;
+  cursor:pointer;
+  color:white; font-weight:600;
+  font-size:1rem;
+  box-shadow:0 12px 25px rgba(255,122,162,0.4);
+  transition:0.2s;
+}
+.surprise-btn:hover{
+  transform:translateY(-2px) scale(1.03);
+}
+
+.hidden-message{
+  display:none;
+  font-size:1rem;
+  margin-top:12px;
+  color:#3d3258;
+  line-height:1.5;
+}
+
+.footer-note{
+  margin-top:16px;
+  text-align:center;
+  font-size:0.8rem;
+  color:#a19fbf;
+}
+</style>
+
+</head>
+<body>
+
+<!-- Password Screen -->
+<div id="passwordScreen">
+  <div class="pass-title">Enter the Secret Password</div>
+  <div class="pass-sub">Hint: A date that changed everything ❤️</div>
+  <input type="password" id="passInput" class="pass-input" placeholder="Enter password...">
+  <button class="pass-btn" onclick="checkPassword()">Unlock</button>
+  <p id="wrongPass">Incorrect password. Try again.</p>
+</div>
+
+<!-- Floating Roses -->
+<script>
+setInterval(() => {
+  const rose = document.createElement("div");
+  rose.classList.add("rose");
+  rose.innerHTML = "🌹";
+  rose.style.left = Math.random()*100 + "vw";
+  rose.style.animationDuration = (5+Math.random()*5)+"s";
+  document.body.appendChild(rose);
+  setTimeout(()=>rose.remove(),10000);
+},500);
+</script>
+
+<!-- Sparkles -->
+<script>
+setInterval(() => {
+  const s = document.createElement("div");
+  s.classList.add("sparkle");
+  s.style.left = Math.random()*100 + "vw";
+  s.style.top = Math.random()*100 + "vh";
+  s.style.animationDuration = (2+Math.random()*2)+"s";
+  document.body.appendChild(s);
+  setTimeout(()=>s.remove(),3000);
+},250);
+</script>
+
+<!-- Background Music -->
+<audio id="bgMusic" loop preload="auto">
+  <source src="Christina_Perri_-_A_Thousand_years_instrumental_version_(mp3.pm).mp3" type="audio/mpeg">
+</audio>
+
+<!-- Fallback Play Button -->
+<button id="playButton" onclick="forcePlay()">Play Music 🎵</button>
+
+<!-- MAIN CONTENT -->
+<div id="mainContent">
+  <main class="card">
+    <header>
+      <div class="tagline">For you, on your special day</div>
+      <h1 class="title">Happy Birthday, <span class="name">Ansiha Dsouza</span> 🎂💖</h1>
+      <p class="subtitle">My Chellam… here is a part of my heart made only for you.</p>
+    </header>
+
+    <section class="grid">
+      <!-- LEFT COLUMN -->
+      <section>
+        <h2 class="section-title">10 things I love about you</h2>
+        <ul class="love-list">
+
+          <li class="love-item"><div class="love-number">01</div>  
+            The way destiny brought us together in college — simple, natural, perfect.
+          </li>
+
+          <li class="love-item"><div class="love-number">02</div>
+            Your caring, dominant love — the kind that anchors me even on my worst days.
+          </li>
+
+          <li class="love-item"><div class="love-number">03</div>
+            Our Mount Mary “not-a-date”, where we both felt everything but said nothing.
+          </li>
+
+          <li class="love-item"><div class="love-number">04</div>
+            Saree Day — when you looked like a dream I didn’t know I needed.
+          </li>
+
+          <li class="love-item"><div class="love-number">05</div>
+            Tie Day — when I came to college just to see your smile.
+          </li>
+
+          <li class="love-item"><div class="love-number">06</div>
+            Karnala — the moment your confession changed my entire world.
+          </li>
+
+          <li class="love-item"><div class="love-number">07</div>
+            Your voice… especially when you say my name.
+          </li>
+
+          <li class="love-item"><div class="love-number">08</div>
+            Your love — bold, soft, strong, and warm all at once.
+          </li>
+
+          <li class="love-item"><div class="love-number">09</div>
+            The way you look at me — like I’m truly yours.
+          </li>
+
+          <li class="love-item"><div class="love-number">10</div>
+            And most of all… that you choose me every day.
+          </li>
+
+        </ul>
+      </section>
+
+      <!-- RIGHT COLUMN -->
+      <section>
+        <h2 class="section-title">A love letter for you</h2>
+        <div class="highlight-box">
+          Chellam…  
+          Our story didn’t begin with fireworks — it began softly, beautifully, in college.  
+          From corridors to Mount Mary… to Karnala where you confessed your heart to me.  
+          That day, I didn’t just get a girlfriend —  
+          I found my peace, my strength, my home.  
+        </div>
+
+        <ul class="promise-list">
+          <li>I’ll love you on your best days and your worst.</li>
+          <li>I’ll protect everything that matters to you.</li>
+          <li>I’ll stand beside you through every journey ahead.</li>
+          <li>I’ll keep choosing you — endlessly and fearlessly.</li>
+        </ul>
+
+        <button class="surprise-btn" onclick="showSurprise()">Tap for a surprise 🎁</button>
+
+        <p id="surpriseMessage" class="hidden-message">
+          One day, we’ll go back to Mount Mary — not as two people hiding feelings,  
+          but as two souls who already know they’re forever.  
+          And we’ll return to Karnala too —  
+          where your confession became my favourite memory.  
+          Maybe that day…  
+          I’ll be the one going down on one knee.  
+        </p>
+
+        <p class="footer-note">
+          Someone out there loves you more than you will ever understand — and that someone is me. 💗  
+        </p>
+
+      </section>
+    </section>
+  </main>
+</div>
+
+
+<script>
+function checkPassword(){
+  const input = document.getElementById("passInput").value;
+  if(input === "2907"){
+    document.getElementById("passwordScreen").style.display="none";
+    document.getElementById("mainContent").style.display="block";
+
+    const audio = document.getElementById("bgMusic");
+    audio.volume = 0.7;
+
+    audio.play().catch(() => {
+      document.getElementById("playButton").style.display="block";
+    });
+
+  } else {
+    document.getElementById("wrongPass").style.display="block";
+  }
+}
+
+function forcePlay(){
+  const audio = document.getElementById("bgMusic");
+  audio.play();
+  document.getElementById("playButton").style.display="none";
+}
+
+function showSurprise(){
+  document.getElementById("surpriseMessage").style.display="block";
+}
+</script>
+
+</body>
+</html>
